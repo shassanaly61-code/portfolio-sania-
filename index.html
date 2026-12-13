@@ -1804,6 +1804,37 @@ logo.src=noms[0];
 .trace-slot.has-image img{cursor:zoom-in}
 </style>
 
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+#equipe{background:#0B2B26;color:#DAF1DE;padding:80px 6vw;text-align:center}
+#equipe h2,#equipe h3{font-family:"Bodoni Moda",serif;font-weight:400}
+#equipe h2{font-size:48px}
+#equipe div div{border:1px solid #D6A75D;border-radius:80px 80px 0 0;padding:45px 20px 25px;transition:.8s}
+#equipe p{color:#E5C47B}
+#equipe.cache div div{opacity:0;transform:translateY(50px)}
+#equipe div div:hover{box-shadow:0 15px 35px rgba(214,167,93,.3)}
+
+</style>
+
+<script>
+(()=>{
+const equipe=[
+  ['LOUAFI Maya','Productrice',''],
+  ['MAILLOT CADET Enzo','Coordinateur',''],
+  ['POUNIANDY Rajan','Coordinateur',''],
+  ['PAYET Arthur','Distributeur','']
+];
+document.querySelector('#role').insertAdjacentHTML('afterend',
+ '<section id="equipe" class="cache"><h2>Mon équipe.</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">'+
+ equipe.map(([nom,role])=>`<div><h3>${nom}</h3><p>${role}</p></div>`).join('')+
+ '</div></section>');
+const s=document.getElementById('equipe');
+new IntersectionObserver(([e],o)=>{
+  if(e.isIntersecting){s.classList.remove('cache');o.disconnect()}
+}).observe(s);
+})();
+</script>
 
 </body>
 
